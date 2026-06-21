@@ -1,0 +1,71 @@
+# Copy this file and alter only after confirming the dashboard's current rules.
+# The shipped values model the currently published 2 Step Pro $5K evaluation,
+# not a INR-denominated balance. Credentials are deliberately read from env vars.
+
+[account]
+initial_balance = 5000.00
+currency = "USD"
+phase = "phase_1"                    # phase_1 | phase_2
+profit_target = 0.06
+firm_max_loss = 0.06
+firm_daily_loss = 0.03
+platform_timezone = "Etc/GMT-3"       # FundingPips platform day: UTC+3
+
+[internal]
+# The firm limits are never used as working limits. These are deliberately tighter.
+normal_risk_per_trade = 0.005         # 0.50% while well clear of drawdown
+reduced_risk_per_trade = 0.0025       # 0.25% after 3% loss from initial balance
+reduce_size_at_loss = 0.03
+soft_daily_loss = 0.015               # stop initiating trades at -1.5% of daily baseline
+max_total_open_risk = 0.010           # stop-risk across all positions, incl. candidate
+risk_slippage_multiplier = 1.20       # haircut applied to every stop-loss estimate
+emergency_buffer = 0.0025             # close positions before a calculated hard floor
+min_reward_risk = 2.50
+max_trades_per_day = 2
+max_open_positions = 2
+one_position_per_symbol = true
+
+[execution]
+# A live order requires BOTH this flag and the CLI's explicit --live argument.
+enabled = false
+allowed_symbols = ["EURUSD", "GBPUSD", "XAUUSD"]
+magic = 451001
+deviation_points = 10
+max_lots_per_click = 20.0
+
+[mt5]
+# Set these values only if the terminal is not already logged in.
+terminal_path = ""
+login_env = "MT5_LOGIN"
+password_env = "MT5_PASSWORD"
+server_env = "MT5_SERVER"
+
+[notifications]
+telegram_enabled = false
+telegram_token_env = "TELEGRAM_BOT_TOKEN"
+telegram_chat_id_env = "TELEGRAM_CHAT_ID"
+
+[strategy]
+enabled = false                        # master switch for autonomous mode
+fast_ema = 21
+slow_ema = 55
+rsi_period = 14
+rsi_overbought = 70
+rsi_oversold = 30
+atr_period = 14
+atr_sl_multiplier = 1.5
+atr_tp_multiplier = 3.75              # 3.75 / 1.5 = 2.5 R:R minimum
+timeframe = "H1"
+scan_interval_seconds = 60
+session_start_utc = 7                  # London open
+session_end_utc = 17                   # end of New York session
+trailing_stop = true
+breakeven_at_r = 1.0                   # move SL to breakeven after 1R profit
+trail_atr_factor = 1.0                 # trail SL by 1× ATR behind price
+
+[news]
+enabled = false
+block_before_minutes = 60
+block_after_minutes = 60
+impact_levels = ["High"]
+currencies = ["USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "NZD"]
